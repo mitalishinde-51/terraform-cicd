@@ -15,7 +15,7 @@ pipeline {
         stage('Init') {
             steps {
                 withCredentials([[$class: 'AmazonWebServicesCredentialsBinding',
-                                  credentialsId: 'github']]) {
+                                  credentialsId: 'aws-terraform-credentials']]) {
                     sh 'terraform init -input=false'
                 }
             }
@@ -31,7 +31,7 @@ pipeline {
         stage('Plan') {
             steps {
                 withCredentials([[$class: 'AmazonWebServicesCredentialsBinding',
-                                  credentialsId: 'github']]) {
+                                  credentialsId: 'aws-terraform-credentials']]) {
                     sh 'terraform plan -input=false -out=tfplan'
                 }
             }
@@ -46,7 +46,7 @@ pipeline {
         stage('Apply') {
             steps {
                 withCredentials([[$class: 'AmazonWebServicesCredentialsBinding',
-                                  credentialsId: 'github']]) {
+                                  credentialsId: 'aws-terraform-credentials']]) {
                     sh 'terraform apply -input=false tfplan'
                 }
             }
