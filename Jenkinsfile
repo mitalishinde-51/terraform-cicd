@@ -29,13 +29,13 @@ pipeline {
         }
 
         stage('Plan') {
-            steps {
-                withCredentials([[$class: 'AmazonWebServicesCredentialsBinding',
-                                  credentialsId: 'aws-terraform-credentials']]) {
-                    sh 'terraform plan -input=false -out=tfplan'
-                }
-            }
+    steps {
+        withCredentials([[$class: 'AmazonWebServicesCredentialsBinding',
+                          credentialsId: 'aws-terraform-credentials']]) {
+            sh 'terraform plan -input=false -var="bucket_name=mitali-cicd-dev-020423264448" -out=tfplan'
         }
+    }
+}
 
         stage('Approval') {
             steps {
