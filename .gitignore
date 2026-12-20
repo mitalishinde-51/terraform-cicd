@@ -1,0 +1,44 @@
+# Local .terraform directories (providers, modules cache)
+**/.terraform/*
+
+# State files (may contain secrets)
+*.tfstate
+*.tfstate.*
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Variable files that may contain secrets
+*.tfvars
+*.tfvars.json
+
+# Override files
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Plan output files
+*.tfplan
+tfplan
+
+# CLI configuration files
+.terraformrc
+terraform.rc
+
+# Environment / credentials
+.env
+.env.*
+*.pem
+*.key
+.aws/
+
+# Editor / OS files
+.idea/
+.vscode/
+*.swp
+.DS_Store
+
+# Keep the dependency lock file (do NOT ignore it):
+# .terraform.lock.hcl
